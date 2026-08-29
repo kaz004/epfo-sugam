@@ -1,0 +1,28 @@
+{
+  "name": "epfo-sugam",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EPFO Sugam full-stack hackathon prototype with mock government adapters and offline-first citizen workflows.",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "NODE_ENV=production node server/index.js",
+    "start:win": "set NODE_ENV=production&& node server/index.js",
+    "build": "node scripts/build.js",
+    "lint": "node scripts/lint.js",
+    "typecheck": "node scripts/typecheck.js",
+    "test": "node --test tests/unit.test.js",
+    "test:integration": "node --test tests/integration.test.js",
+    "test:e2e": "node --test tests/e2e.test.js",
+    "test:a11y": "node --test tests/a11y.test.js",
+    "quality": "npm.cmd run lint && npm.cmd run typecheck && npm.cmd run test && npm.cmd run test:integration && npm.cmd run test:e2e && npm.cmd run test:a11y && npm.cmd run build",
+    "db:setup": "node scripts/demo-reset.js",
+    "demo:reset": "node scripts/demo-reset.js",
+    "audit": "node scripts/audit.js",
+    "video:tts": "node scripts/create-voiced-video.js",
+    "deploy:vercel": "npx vercel --prod"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

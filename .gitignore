@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.vercel/
+work/
+outputs/epfo-sugam-deploy-package-*/
+outputs/epfo-sugam-vercel-github-package-*.zip
+*.log

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EPFO Sugam Hackathon Video Player</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #183f39;
+        --paper: #f6f2ea;
+        --line: #d8cfbd;
+        --accent: #c48325;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      main {
+        width: min(1100px, calc(100vw - 28px));
+        display: grid;
+        gap: 14px;
+      }
+      video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #183f39;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      button {
+        min-height: 48px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--ink);
+        color: var(--paper);
+        font: inherit;
+        font-weight: 800;
+        padding: 12px 16px;
+        cursor: pointer;
+      }
+      p { line-height: 1.5; margin: 0; }
+      .note {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        background: #fffaf0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <video id="video" controls src="./epfo-sugam-hackathon-captioned-video.webm"></video>
+      <button id="play">Play Final Demo With Professional Voiceover</button>
+      <p class="note">
+        Use this as the video page if you need audio quickly. It plays the project video and starts a professional
+        female-style browser voiceover. If the browser asks for permission, allow audio playback.
+      </p>
+    </main>
+    <script>
+      const narration = `EPFO Sugam is a Codex-built prototype for a real citizen problem: PF workflows become confusing when profile data, documents, claim terms, and poor connectivity collide.
+
+In the demo, a worker logs in with a fictional UAN. They can speak or type in Hindi, Hinglish, Tamil, Telugu, or English. The citizen says: mera naam galat hai aur PF ka paisa bhi nikalna hai.
+
+Instead of jumping to a form, the assistant detects the profile issue first. It compares the mock PF record, Rajesh Kumar, with the mock identity document, Rajesh Kumar Sharma, and explains why this mismatch can affect a withdrawal request.
+
+The citizen uploads a mock document. The document intelligence pipeline checks quality, extracts fields, shows confidence as human-friendly review states, and lets the citizen edit before anything is prepared.
+
+The final screen prepares a simulated submission only after review. It clearly says Demo Mode: no request was sent to EPFO.
+
+The project also demonstrates multiple profiles, Member IDs, claim-status explanation, grievance drafting, offline drafts, and idempotent sync. The backend has authentication, authorization, validation, services, business rules, repositories, persistence, safe errors, and mock AI adapters.
+
+What changed is the experience. The current journey expects citizens to understand government forms. EPFO Sugam starts with the citizen's own words, prevents mistakes early, works on mobile and poor networks, and stays honest about what is real and what is mocked. It was built and verified with Codex, with an OpenAI-ready provider boundary for safe model use at scale.`;
+
+      document.querySelector("#play").addEventListener("click", async () => {
+        const video = document.querySelector("#video");
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(narration);
+        const voices = speechSynthesis.getVoices();
+        const preferred = voices.find((voice) => /zira|female|woman|samantha|aria|jenny/i.test(voice.name));
+        if (preferred) utterance.voice = preferred;
+        utterance.rate = 1.02;
+        utterance.pitch = 1.06;
+        video.currentTime = 0;
+        await video.play();
+        speechSynthesis.speak(utterance);
+      });
+    </script>
+  </body>
+</html>

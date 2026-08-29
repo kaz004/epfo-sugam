@@ -1,0 +1,13 @@
+EPFO Sugam is a Codex-built prototype for a real citizen problem: PF workflows become confusing when profile data, documents, claim terms, and poor connectivity collide.
+
+In the demo, a worker logs in with a fictional UAN. They can speak or type in Hindi, Hinglish, Tamil, Telugu, or English. The citizen says: mera naam galat hai aur PF ka paisa bhi nikalna hai.
+
+Instead of jumping to a form, the assistant detects the profile issue first. It compares the mock PF record, Rajesh Kumar, with the mock identity document, Rajesh Kumar Sharma, and explains why this mismatch can affect a withdrawal request.
+
+The citizen uploads a mock document. The document intelligence pipeline checks quality, extracts fields, shows confidence as human-friendly review states, and lets the citizen edit before anything is prepared.
+
+The final screen prepares a simulated submission only after review. It clearly says Demo Mode: no request was sent to EPFO.
+
+The project also demonstrates multiple profiles, Member IDs, claim-status explanation, grievance drafting, offline drafts, and idempotent sync. The backend has authentication, authorization, validation, services, business rules, repositories, persistence, safe errors, and mock AI adapters.
+
+What changed is the experience. The current journey expects citizens to understand government forms. EPFO Sugam starts with the citizen's own words, prevents mistakes early, works on mobile and poor networks, and stays honest about what is real and what is mocked. It was built and verified with Codex, with an OpenAI-ready provider boundary for safe model use at scale.
