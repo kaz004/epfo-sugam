@@ -20,6 +20,7 @@
     "demo:reset": "node scripts/demo-reset.js",
     "audit": "node scripts/audit.js",
     "video:tts": "node scripts/create-voiced-video.js",
+    "video:merge": "node scripts/merge-video-audio.js",
     "deploy:vercel": "npx vercel --prod"
   },
   "engines": {
