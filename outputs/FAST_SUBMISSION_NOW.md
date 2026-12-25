@@ -25,7 +25,7 @@ The demo video is fully captioned for accessibility. A narrated browser playback
 ## GitHub Push From VS Code Terminal
 
 ```powershell
-cd C:\Users\kavya\Documents\Codex\2026-08-28\129-master-execution-prompt-build-test
+cd path\to\epfo-sugam
 git add .
 git commit -m "Build EPFO Sugam hackathon prototype"
 git branch -M main
@@ -65,7 +65,7 @@ Demo OTP: 123456
 Project summary:
 
 ```text
-EPFO Sugam is a Codex-built, full-stack prototype that makes EPFO-style PF workflows easier for Indian citizens. Citizens often do not know which form to choose, why a claim is pending, or whether profile details and documents will cause rejection. This is harder on mobile devices, slow connections, and for users who prefer Hindi or Hinglish over formal English.
+EPFO Sugam is a full-stack prototype that makes EPFO-style PF workflows easier for Indian citizens. Citizens often do not know which form to choose, why a claim is pending, or whether profile details and documents will cause rejection. This is harder on mobile devices, slow connections, and for users who prefer Hindi or Hinglish over formal English.
 
 The prototype changes the journey from form-first to citizen-first. A worker logs in with fictional credentials, types or speaks what they need, and the assistant converts that request into a structured workflow. In the hero flow, the user says their name is wrong and they also want to withdraw PF. EPFO Sugam detects the profile issue first, compares mock PF and mock identity records, explains the mismatch, extracts fields from a mock document, lets the user review corrections, and prepares a simulated submission only after confirmation.
 

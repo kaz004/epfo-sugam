@@ -27,18 +27,8 @@ async function loadPlaywright() {
   try {
     return await import("playwright");
   } catch {
-    const bundledPlaywright = path.join(
-      process.env.USERPROFILE || "",
-      ".cache",
-      "codex-runtimes",
-      "codex-primary-runtime",
-      "dependencies",
-      "node",
-      "node_modules",
-      "playwright",
-      "index.mjs",
-    );
-    return await import(pathToFileURL(bundledPlaywright).href);
+    console.error("Playwright is required: npm install --no-save playwright");
+    process.exit(1);
   }
 }
 

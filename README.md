@@ -123,10 +123,8 @@ documents, claim terminology, and connectivity issues collide. Instead of asking
 understand forms first, the prototype lets them say what they need, verifies mock profile data,
 highlights mismatches, extracts document fields, and prepares a reviewed mock submission.
 
-Codex was used meaningfully to build, test, polish, and verify the full-stack application.
 The runnable app is powered by deterministic mock AI by default and has an OpenAI adapter
-boundary for server-side model use. NVIDIA-hosted models can be added as another adapter, but
-for this hackathon the safest primary story is Codex plus OpenAI-ready architecture.
+boundary for server-side model use. NVIDIA-hosted models can be added as another adapter.
 
 ## AI Architecture
 
